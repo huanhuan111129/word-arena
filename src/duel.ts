@@ -1,3 +1,4 @@
+import {actors} from './actors'
 import {effects} from './effects'
 import {createBattle} from './core/engine'
 import {PLAYERS} from './core/types'
@@ -14,10 +15,11 @@ export function fight(g:Game){
  let frame=0,botAt=0,ended=false
  root.className='match'+(mode?' solo':'')+(flip&&!mode?' reverse':'')
  root.innerHTML=`<div class="field">${names.map((name,j)=>`<section class="panel p${j}">
- <div class="head">${images[j]}<div class="hud"><div class="line"><strong>${j&&mode?'CPU':'P'+(j+1)}　${name}</strong><b class="hp"></b></div><div class="meter"><i></i></div><div class="line"><span class="combo"></span><span class="count"></span></div></div><div class="impact"></div></div>
+ <div class="head"><div class="stage-art"><canvas class="sprite" width="464" height="368"></canvas></div><div class="move"></div><div class="hud"><div class="line"><strong>${j&&mode?'CPU':'P'+(j+1)}　${name}</strong><b class="hp"></b></div><div class="meter"><i></i></div><div class="line"><span class="combo"></span><span class="count"></span></div></div><div class="impact"></div></div>
  <div class="query"><h2></h2><div class="clock"><i></i></div></div>
  <div class="answers">${[0,1,2,3].map(k=>button('a'+j+k,`<kbd>${keys[j][k]}</kbd><span></span>`,'answer')).join('')}</div>
  ${button('s'+j,'','power')}</section>`).join('')}</div><div class="control">${button('pause','Ⅱ　暂停')}</div><div id="veil"></div>`
+ const cast=actors(root,g.ids,team)
  const fx=effects(root,g.ids,audio)
  const seconds=[-1,-1]
  function refresh(){
@@ -59,18 +61,13 @@ export function fight(g:Game){
  }else if(e.type==='attack'||e.type==='super'){
  const j=PLAYERS.indexOf(e.from),special=e.type==='super'
  const guarded=events.some(v=>v.type==='guard'&&v.player===e.to)
- fx.cast(j,special?4:e.tier,'attack',()=>{if(!guarded)impact(1-j,'−'+e.damage)})
- if(special){
- const box=el(j,'.head')
- const cut=document.createElement('div')
- cut.className='cut'
- cut.innerHTML=images[j]+'<strong>'+team[j][2]+'</strong>'
- box.appendChild(cut)
- setTimeout(()=>cut.remove(),850)
- }
- const head=el(j,'.head');head.classList.remove('strike');void head.offsetWidth;head.classList.add('strike')
+ cast.players[j].play(special?'ultimate':'attack')
+ fx.cast(j,special?4:e.tier,'attack',()=>{
+ cast.players[1-j].play('hurt')
+ if(!guarded)impact(1-j,'−'+e.damage)
+ })
  }else if(e.type==='ko'){
- audio.play('ko');audio.stopBgm();ended=true;setTimeout(result,1020)
+ audio.play('ko');audio.stopBgm();ended=true;setTimeout(result,1260)
  }
  }
  refresh()
@@ -104,15 +101,15 @@ export function fight(g:Game){
  let pausedAt=0
  function pause(){
  if(state.status!=='fighting')return
- fx.reset();pausedAt=performance.now();engine.pause(pausedAt);cancelAnimationFrame(frame);audio.stopBgm()
+ fx.reset();pausedAt=performance.now();engine.pause(pausedAt);cast.players.forEach(p=>p.pause(pausedAt));cancelAnimationFrame(frame);audio.stopBgm()
  pick('#veil').innerHTML=`<section class="shade"><article><h2>对战暂停</h2><p>${esc(list.name)} · ${list.words.length} 词</p><div class="tools">${button('resume','继续对战','gold')+button('retry','重新开始')+button('exit','返回选角')}</div></article></section>`
  }
  function resume(){
  if(state.status!=='paused')return
- const now=performance.now();botAt+=now-pausedAt;engine.resume(now);pick('#veil').innerHTML='';audio.startBgm();loop()
+ const now=performance.now();botAt+=now-pausedAt;engine.resume(now);cast.players.forEach(p=>p.resume(now));pick('#veil').innerHTML='';audio.startBgm();loop()
  }
  function result(){
- fx.dispose()
+ cast.stop();fx.dispose()
  const summary=engine.summary(),winner=summary.winner==='p1'?0:1
  audio.play('victory')
  root.className='results'
@@ -122,7 +119,7 @@ export function fight(g:Game){
  }).join('')}</div><div class="tools">${button('exit','返回选角')+button('retry','再战一局','gold')}</div></article>`
  }
  function leave(retry:boolean){
- fx.dispose()
+ cast.stop();fx.dispose()
  cancelAnimationFrame(frame);audio.stopBgm()
  root.removeEventListener('pointerdown',tap);root.removeEventListener('click',click)
  document.removeEventListener('keydown',keyboard);document.removeEventListener('visibilitychange',visibility)

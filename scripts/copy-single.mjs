@@ -10,7 +10,7 @@ if (!existsSync(src)) {
   process.exit(1);
 }
 mkdirSync('docs', { recursive: true });
-for (const dst of [join('dist', '单词擂台.html'), join('docs', 'index.html')]) {
+for (const dst of [join('dist', 'moves.html'), join('dist', '单词擂台.html'), join('docs', 'index.html')]) {
   copyFileSync(src, dst);
   console.log(`已生成 ${dst}（${(statSync(dst).size / 1024).toFixed(0)} KB）`);
 }

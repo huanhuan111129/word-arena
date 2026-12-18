@@ -1,0 +1,24 @@
+{
+  "name": "1",
+  "person": true,
+  "what": "Nezha youthful warrior with twin black hair buns, red silk sash, golden hoop and flame wheels at feet",
+  "height": 280,
+  "sheets": {
+    "idle": {
+      "height": 280,
+      "moments": "breathing at rest. relaxed combat stance / inhale shoulders up / blink cloth lifted / exhale cloth falls"
+    },
+    "attack": {
+      "height": 280,
+      "moments": "draw hoop back / step and swing / throw gold ring / catch"
+    },
+    "hurt": {
+      "height": 280,
+      "moments": "taking damage: brace / torso reels back / stagger backward, knee bent / regain guard"
+    },
+    "ultimate": {
+      "height": 280,
+      "moments": "cross arms / rise on flame wheels / spin ring in fire / landing"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "7",
+  "person": true,
+  "what": "cobalt orange armored lion helmet solar mecha fighter with glowing visor",
+  "height": 280,
+  "sheets": {
+    "idle": {
+      "height": 280,
+      "moments": "breathing at rest. relaxed combat stance / inhale shoulders up / blink cloth lifted / exhale cloth falls"
+    },
+    "attack": {
+      "height": 280,
+      "moments": "guard / wind up / rocket fist punch / withdraw"
+    },
+    "hurt": {
+      "height": 280,
+      "moments": "taking damage: brace / torso reels back / stagger backward, knee bent / regain guard"
+    },
+    "ultimate": {
+      "height": 280,
+      "moments": "gather sun energy / unfold gold fins / launch bright cyan fist beam / guard"
+    }
+  }
+}

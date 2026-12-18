@@ -1,3 +1,4 @@
+import {gallery} from './gallery'
 import './styles/legend.css'
 import {loadSettings,saveSettings,loadLists,saveList,deleteList,exportListsJson,importListsJson} from './core/storage'
 import {parseWordText,serializeWords,validateForBattle} from './core/wordlist'
@@ -33,7 +34,7 @@ function lobby(){
  <main><div class="modes">${modeNames.map((s,i)=>button('m'+i,s,mode===i?'on':'')).join('')}</div>
  <div class="duo">${picks.map((i,j)=>button('side'+j,`${art(i)}<div class="who"><em>${mode&&j?'CPU':'P'+(j+1)}</em><strong>${heroes[i][0]}</strong><small>${heroes[i][1]}　/　${heroes[i][2]}</small></div>`,'fighter p'+j+(side===j?' focus':''))).join('')}
  <div class="vs">VS</div></div>
- <div class="choose"><span>为 <b>${side&&mode?'CPU':'P'+(side+1)}</b> 选择英雄</span><span>点击上方立绘切换选手</span></div>
+ <div class="choose"><span>为 <b>${side&&mode?'CPU':'P'+(side+1)}</b> 选择英雄</span><button class="gallery-link" data-do="gallery">招式图鉴　›</button></div>
  <div class="roster">${heroes.map(([n],i)=>button('pick'+i,art(i)+`<span>${n}</span>`+(picks.includes(i)?`<em>${picks[0]===i?'P1':mode?'CPU':'P2'}</em>`:''),'tile '+(picks.includes(i)?'picked p'+picks.indexOf(i):''))).join('')}</div>
  <div class="bar">${button('book',`<small>本局词库　›</small>${esc(list.name)} · ${list.words.length} 词`,'summary')+button('settings',`<small>${types[config.mode]}　›</small>${config.timePerQuestion?config.timePerQuestion+' 秒':'不限时'} · ${config.maxHp} HP`,'summary')+button('go','开始对战　›','gold')}</div></main>`
 }
@@ -85,6 +86,7 @@ root.addEventListener('click',e=>{
  }else if(a.startsWith('side')){side=i;lobby()}
  else if(/^m[01]$/.test(a)){mode=i;lobby()}
  else if(a==='full'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()}
+ else if(a==='gallery')gallery(root,heroes,lobby)
  else if(a==='go')start()
  else if(a==='close')lobby()
  else if(a==='settings')options()
@@ -110,4 +112,5 @@ root.addEventListener('click',e=>{
  saveList(list);settings.lastListId=list.id;save();lobby()
  }
 })
-lobby()
+if(location.hash==='#gallery'||location.pathname.endsWith('/moves.html'))gallery(root,heroes,lobby)
+else lobby()

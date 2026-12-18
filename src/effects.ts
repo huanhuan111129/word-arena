@@ -64,13 +64,31 @@ export function effects(root:HTMLElement,ids:number[],audio:IAudio){
  const size=special?32:12+x.tier*2
  glow(size*1.6,color)
  c.strokeStyle='#fff4ce';c.lineWidth=2
- if(x.hero===2||x.hero===5){
+ if(x.hero===4){
+ // A serpentine flame dragon, with two horns and trailing whiskers.
+ c.scale(size/30,size/30);c.fillStyle='#ffbc42'
+ for(let j=12;j>=0;j--){
+ c.beginPath();c.arc(-j*7,Math.sin(j*.59)*j*1.4,12-j*.7,0,tau);c.fill()
+ }
+ c.beginPath();c.moveTo(-6,0);c.lineTo(-26,-30);c.lineTo(9,-12);c.lineTo(30,1);c.lineTo(5,5);c.lineTo(22,15);c.lineTo(-11,11);c.fill();c.stroke()
+ c.beginPath();c.moveTo(21,0);c.quadraticCurveTo(4,-32,-40,-16);c.stroke()
+ c.fillStyle='white';c.fillRect(5,-7,7,3)
+ }else if(x.hero===5){
+ for(let j=0;j<3;j++){
+ c.beginPath();c.arc(-size*j*.65,0,size*1.25,-1.45,1.45)
+ c.lineWidth=5-j;c.stroke()
+ }
+ }else if(x.hero===7){
+ c.fillStyle='#ffde76'
+ for(let j=0;j<6;j++){c.rotate(tau/6);c.beginPath();c.moveTo(-4,-size*.7);c.lineTo(3,-size*1.65);c.lineTo(7,-size);c.fill()}
+ ring(size*.85,6,-t*7,color)
+ }else if(x.hero===2){
  for(let j=-1;j<=1;j++){
  c.beginPath();c.moveTo(size,0)
  for(let i=1;i<=9;i++)c.lineTo(size-i*size*.6,(Math.sin(43*t+i*5+j)*.55+j*.5)*size)
  c.stroke()
  }
- }else if(x.hero===0||x.hero===4){
+ }else if(x.hero===0){
  c.fillStyle='#fff9cf';c.fillRect(-size*1.5,-3,size*2.7,6)
  for(let j=-1;j<=1;j++)c.strokeRect(j*size-4,-6,8,12)
  }else if(x.hero===3||x.hero===6){
@@ -94,7 +112,7 @@ export function effects(root:HTMLElement,ids:number[],audio:IAudio){
  const reach=r*(1-Math.pow(1-t,3))
  c.lineWidth=3*(1-t)+.2;c.strokeStyle=color
  c.beginPath();c.arc(0,0,reach*.82,0,tau);c.stroke()
- if(t<.46){c.globalAlpha=(1-t/.46)*.85;glow(r*.65,color)}
+ if(t<.46){c.globalAlpha=(1-t/.46)*.44;glow(r*.65,color)}
  c.globalAlpha=(1-t)*(1-t)
  const n=special?48:14+x.tier*5
  for(let i=0;i<n;i++){
@@ -114,10 +132,10 @@ export function effects(root:HTMLElement,ids:number[],audio:IAudio){
  c.save()
  if(after<0){
  const t=elapsed/x.delay
- if(special&&t<.48){
+ if(special&&t<.54){
  c.translate(x.from.x,x.from.y)
- ring((.3+t)*Math.min(innerWidth*.22,130),8,t*5,color);glow(14+t*42,color)
- }else projectile(x,special?(t-.48)/.52:t,color)
+ c.globalAlpha=.59;ring((.3+t)*Math.min(innerWidth*.15,130),8,t*5,color);c.globalAlpha=.22;glow(14+t*32,color)
+ }else if(special||t>.46)projectile(x,special?(t-.54)/.46:(t-.46)/.54,color)
  }else{
  if(!x.hit&&x.kind==='attack'){
  x.hit=true; x.onHit?.()
@@ -139,11 +157,12 @@ export function effects(root:HTMLElement,ids:number[],audio:IAudio){
  }
  const head=(k:number)=>root.querySelector<HTMLElement>('.panel.p'+k+' .head')!
  const source=head(j),target=kind==='attack'?head(1-j):source
- const point=(h:HTMLElement)=>center(h.querySelector('.art')!)
+ const point=(h:HTMLElement)=>center(h.querySelector('.sprite')!)
  const from=point(source),to=point(target)
  if(tier===4)audio.play('superStart')
- active.push({onHit,start:performance.now(),hero:ids[j],tier,kind,target,from,to,hit:false,delay:kind!=='attack'?0:tier===4?520:180})
+ active.push({onHit,start:performance.now(),hero:ids[j],tier,kind,target,from,to,hit:false,delay:kind!=='attack'?0:tier===4?690:315})
  if(!frame)frame=requestAnimationFrame(draw)
  }
  return {cast,reset,dispose(){window.removeEventListener('resize',reset);cancelAnimationFrame(frame);canvas.remove()}}
 }
+

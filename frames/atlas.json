@@ -1,0 +1,5 @@
+{
+ "cell":[464,368],"columns":4,"rows":4,"order":"row-major","startIndex":0,
+ "heroes":["孙悟空","哪吒","杨戬","铁扇公主","朱元璋","朱棣","夜铃","曜狮"],
+ "clips":{"idle":{"first":0,"count":4,"ms":1350},"attack":{"first":4,"count":4,"ms":480},"hurt":{"first":8,"count":4,"ms":360},"ultimate":{"first":12,"count":4,"ms":960}}
+}

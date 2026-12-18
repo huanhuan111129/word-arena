@@ -1,0 +1,34 @@
+{
+ "idle": {
+  "cell": [
+   292,
+   308
+  ],
+  "n": 4,
+  "align": "bottom"
+ },
+ "attack": {
+  "cell": [
+   301,
+   307
+  ],
+  "n": 4,
+  "align": "bottom"
+ },
+ "hurt": {
+  "cell": [
+   293,
+   299
+  ],
+  "n": 4,
+  "align": "bottom"
+ },
+ "ultimate": {
+  "cell": [
+   339,
+   306
+  ],
+  "n": 4,
+  "align": "bottom"
+ }
+}

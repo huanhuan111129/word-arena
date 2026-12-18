@@ -1,0 +1,24 @@
+{
+  "name": "2",
+  "person": true,
+  "what": "Erlang Shen third eye god, long black hair silver armor blue robe, three-pointed spear",
+  "height": 280,
+  "sheets": {
+    "idle": {
+      "height": 280,
+      "moments": "breathing at rest. relaxed combat stance / inhale shoulders up / blink cloth lifted / exhale cloth falls"
+    },
+    "attack": {
+      "height": 280,
+      "moments": "coil / thrust trident / overextend in lunge / return"
+    },
+    "hurt": {
+      "height": 280,
+      "moments": "taking damage: brace / torso reels back / stagger backward, knee bent / regain guard"
+    },
+    "ultimate": {
+      "height": 280,
+      "moments": "hand to forehead / third eye glows / brilliant blue eye ray / kneel and recover"
+    }
+  }
+}
