@@ -112,5 +112,5 @@ root.addEventListener('click',e=>{
  saveList(list);settings.lastListId=list.id;save();lobby()
  }
 })
-if(location.hash==='#gallery'||location.pathname.endsWith('/moves.html'))gallery(root,heroes,lobby)
+if(location.hash==='#gallery'||/\/moves(?:\.html)?\/?$/.test(location.pathname))gallery(root,heroes,lobby)
 else lobby()

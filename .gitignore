@@ -9,3 +9,5 @@ _tasks/
 *.mp4
 *.webm
 拆解与规划.md
+
+.wrangler/
