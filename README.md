@@ -1,11 +1,12 @@
-# 单词擂台 WORD ARENA
+# 单词擂台 WORD BATTLE
 
 教室触控大屏上的双人单词对战游戏。两个学生站在屏幕前各答各的题，看英文选中文（四选一）。答对一题，自己的角色就出一招打对方，先把对方血条打空的人赢。
 
-![对战画面](docs/img/battle.jpg)
+<img width="3087" height="1635" alt="image" src="https://github.com/user-attachments/assets/4396448e-bd7e-471e-bffc-620fcaeeb12f" />
 
-- **在线试玩**：https://jiegex.com/word-arena/
-- **下载单文件**：去 [Releases](https://github.com/Finderchangchang/word-arena/releases/latest) 下载 `word-arena.html`，拷到一体机上双击就能玩。不用联网，也不用安装。
+
+- **在线试玩**：https://a01.aideapp.cn
+- **下载单文件**：夸克网盘里有，拷到一体机上双击就能玩。不用联网，也不用安装。
 
 ## 能干什么
 
@@ -15,15 +16,7 @@
 - 整个游戏就是一个约 300 KB 的 HTML 文件，断网也能用。构建降到 ES2017，照顾一体机上常见的老内核（Chrome 61～90）。
 - 美术、角色、文案全部原创。音效和背景音乐是用 Web Audio 实时合成的，没有音频文件。
 
-| 主页 | 开局设置 | 大招 |
-|---|---|---|
-| ![主页](docs/img/home.jpg) | ![开局设置](docs/img/setup.jpg) | ![大招](docs/img/super.jpg) |
 
-| K.O. | 结算 |
-|---|---|
-| ![K.O.](docs/img/ko.jpg) | ![结算](docs/img/result.jpg) |
-
-老师怎么用、规则细节、词表格式，见 [使用说明.md](使用说明.md)。
 
 ## 开发
 
